@@ -1,0 +1,8 @@
+Alembic is the migration tool commonly used with SQLAlchemy.
+
+It helps you:
+- Create new tables.
+- Add or remove columns.
+- Change column types.
+- Manage database schema versions.
+- Roll back migrations.
