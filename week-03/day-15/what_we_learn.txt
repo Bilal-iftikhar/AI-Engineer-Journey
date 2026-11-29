@@ -1,0 +1,6 @@
+We'll cover:
+1. Database transactions and ACID properties.
+2. commit() and rollback().
+3. SQLAlchemy session lifecycle.
+4. Handling multiple database operations safely.
+5. Testing transaction rollback.
