@@ -1,0 +1,6 @@
+We'll cover:
+1. Aggregations (COUNT, SUM, AVG).
+2. Grouping with GROUP BY.
+3. Joining multiple tables.
+4. Subqueries.
+5. Query optimization.
