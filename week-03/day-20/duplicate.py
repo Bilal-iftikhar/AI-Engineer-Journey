@@ -13,4 +13,18 @@ df = pd.DataFrame(employees)
 
 # print(df.duplicated())
 
-print(df[df.duplicated()])
+# print(df[df.duplicated()])
+
+# print(df[df.duplicated(subset=["id"])]) 
+df = df.drop_duplicates() # remove duplicate
+# print(df)
+
+df = df.drop_duplicates(subset=["id"]) #remove with id
+# print(df)
+
+# print(df.dtypes)
+df["salary"] = df["salary"].astype(float)
+# print(df.dtypes)
+print(df)
+
+df["salary"] = pd.to_numeric(df["salary"], errors="coerce")

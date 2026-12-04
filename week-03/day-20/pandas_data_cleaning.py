@@ -13,27 +13,27 @@ employees = {
 df = pd.DataFrame(employees)
 
 # # print all
-# print(df)
+print(df)
 
 # # print is_null
-# print(df.isnull())
+print(df.isnull())
 
 # #Count missing values in each column.
-# print(df.isnull().sum())
+print(df.isnull().sum())
 
 # #Display only rows containing missing values.
-# print(df[df.isnull().any(axis=1)])
+print(df[df.isnull().any(axis=1)])
 
 # # Calculate the total number of missing values in the DataFrame.
-# print(df.isnull().sum().sum())
+print(df.isnull().sum().sum())
 
 #Fill missing department
-# print(df['department'].fillna('UNKNOWN'))
+print(df['department'].fillna('UNKNOWN'))
 
 #Fill missing salary with mean
-# print(df['salary'].fillna(df['salary'].mean()))
+print(df['salary'].fillna(df['salary'].mean()))
 
 #Fill missing salary with median 
-# print(df['salary'].fillna(df['salary'].median()))
+print(df['salary'].fillna(df['salary'].median()))
 
 print(df.isnull().sum())
