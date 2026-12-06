@@ -1,0 +1,6 @@
+We'll cover:
+1. N+1 query problems.
+2. joinedload() vs selectinload().
+3. Database indexes.
+4. Query execution and profiling.
+5. Efficient pagination.
