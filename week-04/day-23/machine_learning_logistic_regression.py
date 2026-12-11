@@ -2,8 +2,13 @@ import pandas as pd
 
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix
+)
 
 # Dataset
 data = {
@@ -49,11 +54,60 @@ print("Testing records:", len(X_test))
 print("Actual values:", y_test.tolist())
 print("Predicted values:", prediction.tolist())
 
-new_employee = pd.DataFrame({
-    'experience': [13, 14, 15, 16, 17, 18],
-    'performance': [85, 45,66, 95, 25, 35]
+# new_employee = pd.DataFrame({
+#     'experience': [13, 14, 15, 16, 17, 18],
+#     'performance': [85, 45,66, 95, 25, 35]
+# })
+
+# result = model.predict(new_employee)
+
+# print("Promotion Prediction:", result)
+
+comparison = pd.DataFrame({
+    "Actual": y_test.values,
+    "Predicted": prediction
 })
 
-result = model.predict(new_employee)
+print(comparison)
 
-print("Promotion Prediction:", result)
+accuracy = accuracy_score(y_test, prediction)
+
+print("Model Accuracy:", accuracy * 100, "%")
+
+cm = confusion_matrix(y_test, prediction)
+
+print(cm)
+
+
+
+print("Accuracy:", accuracy_score(y_test, prediction))
+
+print("Precision:", precision_score(y_test, prediction))
+
+print("Recall:", recall_score(y_test, prediction))
+
+print("F1 Score:", f1_score(y_test, prediction))
+
+
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+import matplotlib.pyplot as plt
+
+cm = confusion_matrix(y_test, prediction)
+
+print("Confusion Matrix:")
+print(cm)
+
+display = ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=["Not Promoted", "Promoted"]
+)
+
+# display.plot()
+# plt.show()
+
+tn, fp, fn, tp = cm.ravel()
+
+print("True Negative:", tn)
+print("False Positive:", fp)
+print("False Negative:", fn)
+print("True Positive:", tp)
