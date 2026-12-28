@@ -23,7 +23,7 @@ def tip_calculator() -> None:
         print("Please enter numbers only.")
         return
 
-    if(bill > 0 or percent > 0) :
+    if(bill < 0 or percent < 0) :
         print (f"VAlue should be positive")
         return 
     
