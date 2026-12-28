@@ -2,7 +2,7 @@
 count = 0
 skills = ["php", "python", "mysql", "pytest", "laravel"]
 for skill in skills:
-    if(skill[0] == 'p'):
+    if(skill.startswith('p')):
         print(skill)
         count = count + 1
 
